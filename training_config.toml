@@ -1,0 +1,53 @@
+[network_arguments]
+unet_lr = 0.75
+text_encoder_lr = 0.75
+network_dim = 16
+network_alpha = 16
+network_module = "networks.lora"
+network_train_unet_only = false
+
+[optimizer_arguments]
+learning_rate = 0.75
+lr_scheduler = "cosine"
+optimizer_type = "Prodigy"
+optimizer_args = [ "decouple=True", "weight_decay=0.01", "betas=[0.9,0.999]", "d_coef=2", "use_bias_correction=True", "safeguard_warmup=True",]
+loss_type = "l2"
+max_grad_norm = 1.0
+
+[training_arguments]
+lowram = true
+pretrained_model_name_or_path = "/content/sd_xl_base_1.0.safetensors"
+vae = "/content/sdxl_vae.safetensors"
+max_train_epochs = 10
+train_batch_size = 2
+seed = 42
+max_token_length = 225
+xformers = false
+sdpa = true
+min_snr_gamma = 5
+no_half_vae = true
+gradient_checkpointing = true
+gradient_accumulation_steps = 1
+max_data_loader_n_workers = 1
+persistent_data_loader_workers = true
+mixed_precision = "fp16"
+full_fp16 = false
+full_bf16 = false
+cache_latents = true
+cache_latents_to_disk = true
+cache_text_encoder_outputs = false
+min_timestep = 0
+max_timestep = 1000
+prior_loss_weight = 1.0
+multires_noise_iterations = 6
+multires_noise_discount = 0.3
+
+[saving_arguments]
+save_precision = "fp16"
+save_model_as = "safetensors"
+save_every_n_epochs = 1
+save_last_n_epochs = 10
+output_name = "indian_cuties_lora_v1"
+output_dir = "/content/drive/MyDrive/Loras/indian_cuties_lora_v1/output"
+log_prefix = "indian_cuties_lora_v1"
+logging_dir = "/content/drive/MyDrive/Loras/_logs"

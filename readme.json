@@ -1,0 +1,32 @@
+{
+    "training": {
+        "project_name": "indian_cuties_lora_v1",
+        "training_model": "SDXL 1.0",
+        "caption_extension": ".txt",
+        "shuffle_tags": true,
+        "activation_tags": 1,
+        "num_repeats": 5,
+        "epochs": 10,
+        "steps": 6600,
+        "lr_scheduler": "cosine",
+        "min_snr_gamma_enabled": true,
+        "min_snr_gamma": 5,
+        "lora_type": "LoRA",
+        "network_dim": 16,
+        "network_alpha": 8,
+        "train_batch_size": 2,
+        "optimizer": "Prodigy"
+    },
+    "testing": {
+        "lora_model": {
+            "strength": [
+                0.6,
+                1
+            ],
+            "clip": [
+                0.6,
+                1
+            ]
+        }
+    }
+}
